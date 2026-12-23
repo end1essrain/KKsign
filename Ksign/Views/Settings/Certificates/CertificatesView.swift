@@ -38,85 +38,128 @@ struct CertificatesView: View {
 	
 	// MARK: Body
 	var body: some View {
+		certificateGrid
+			.navigationTitle(.localized("Certificates"))
+			.navigationBarTitleDisplayMode(.inline)
+			.overlay { emptyStateOverlay }
+			.toolbar { certificateToolbar }
+			.sheet(item: $_isSelectedInfoPresenting) { cert in
+				CertificatesInfoView(cert: cert)
+			}
+			.sheet(isPresented: $_isAddingPresenting) {
+				CertificatesAddView()
+					.presentationDetents([.medium])
+			}
+			.confirmationDialog(
+				"选择要导入的证书",
+				isPresented: _remoteItemsPresented,
+				actions: { remoteCertificateActions },
+				message: { Text("检测到两个账号均有证书\\n请选择要导入的证书\\n两个账号的证书相互独立") }
+			)
+			.alert(
+				"远程获取失败",
+				isPresented: _remoteErrorPresented,
+				actions: { Button("好", role: .cancel) { _remoteError = nil } },
+				message: { Text(_remoteError ?? "") }
+			)
+	}
+
+	private var certificateGrid: some View {
 		NBGrid {
 			ForEach(Array(certificates.enumerated()), id: \.element.uuid) { index, cert in
 				_cellButton(for: cert, at: index)
 			}
 		}
-		.navigationTitle(.localized("Certificates"))
-		.navigationBarTitleDisplayMode(.inline)
-        .overlay {
-            if certificates.isEmpty {
-                if #available(iOS 17, *) {
-                    ContentUnavailableView {
-                        Label(.localized("No Certificates"), systemImage: "questionmark.folder.fill")
-                    } description: {
-                        Text(.localized("Get started signing by importing your first certificate."))
-                    } actions: {
-                        Button {
-                            _isAddingPresenting = true
-                        } label: {
-							Text("Import").bg()
-                        }
-                    }
-                }
-            }
-        }
-		.toolbar {
-			if _bindingSelectedCert == nil {
-				Menu {
-                    Button("本地导入", systemImage: "key.horizontal") { _isAddingPresenting = true }
-                    Button("远程获取证书", systemImage: "icloud.and.arrow.down") {
-                        Task { await _fetchRemoteCertificates() }
-                    }
-                    .disabled(_isFetchingRemote)
-                } label: {
-                    Image(systemName: "plus").font(.system(size: 18, weight: .bold))
-                }
-			}
-			if certificates.count > 0 {
-			NBToolbarButton(
-				systemImage: "arrow.counterclockwise",
-				style: .icon,
-				placement: .topBarTrailing
-				) {
-					for cert in certificates {
-						Storage.shared.revokagedCertificate(for: cert)
+	}
+
+	@ViewBuilder
+	private var emptyStateOverlay: some View {
+		if certificates.isEmpty {
+			if #available(iOS 17, *) {
+				ContentUnavailableView {
+					Label(.localized("No Certificates"), systemImage: "questionmark.folder.fill")
+				} description: {
+					Text(.localized("Get started signing by importing your first certificate."))
+				} actions: {
+					Button {
+						_isAddingPresenting = true
+					} label: {
+						Text("Import").bg()
 					}
 				}
 			}
 		}
-		.sheet(item: $_isSelectedInfoPresenting) { cert in
-			CertificatesInfoView(cert: cert)
+	}
+
+	@ToolbarContentBuilder
+	private var certificateToolbar: some ToolbarContent {
+		if _bindingSelectedCert == nil {
+			ToolbarItem(placement: .topBarTrailing) {
+				Menu {
+					Button("本地导入", systemImage: "key.horizontal") {
+						_isAddingPresenting = true
+					}
+					Button("远程获取证书", systemImage: "icloud.and.arrow.down") {
+						Task { await _fetchRemoteCertificates() }
+					}
+					.disabled(_isFetchingRemote)
+				} label: {
+					Image(systemName: "plus").font(.system(size: 18, weight: .bold))
+				}
+			}
 		}
-		.sheet(isPresented: $_isAddingPresenting) {
-			CertificatesAddView()
-				.presentationDetents([.medium])
+		if !certificates.isEmpty {
+			NBToolbarButton(
+				systemImage: "arrow.counterclockwise",
+				style: .icon,
+				placement: .topBarTrailing
+			) {
+				for cert in certificates {
+					Storage.shared.revokagedCertificate(for: cert)
+				}
+			}
 		}
-        .confirmationDialog("选择要导入的证书", isPresented: Binding(get: { !_remoteItems.isEmpty }, set: { if !$0 { _remoteItems = [] } })) {
-            ForEach(_remoteItems.indices, id: \.self) { index in
-                Button(_remoteItems[index].name) {
-                    let item = _remoteItems[index]
-                    _remoteItems = []
-                    Task { await _importRemote(item) }
-                }
-            }
-            if _remoteItems.count > 1 {
-                Button("全部导入") {
-                    let items = _remoteItems
-                    _remoteItems = []
-                    Task { for item in items { await _importRemote(item) } }
-                }
-            }
-            Button("取消", role: .cancel) { _remoteItems = [] }
-        } message: {
-            Text("检测到两个账号均有证书\n请选择要导入的证书\n两个账号的证书相互独立")
-        }
-        .alert("远程获取失败", isPresented: Binding(get: { _remoteError != nil }, set: { if !$0 { _remoteError = nil } })) {
-            Button("好", role: .cancel) { _remoteError = nil }
-        } message: {
-            Text(_remoteError ?? "")
-        }
+	}
+
+	private var _remoteItemsPresented: Binding<Bool> {
+		Binding(
+			get: { !_remoteItems.isEmpty },
+			set: { isPresented in
+				if !isPresented { _remoteItems = [] }
+			}
+		)
+	}
+
+	@ViewBuilder
+	private var remoteCertificateActions: some View {
+		ForEach(_remoteItems.indices, id: \.self) { index in
+			Button(_remoteItems[index].name) {
+				let item = _remoteItems[index]
+				_remoteItems = []
+				Task { await _importRemote(item) }
+			}
+		}
+		if _remoteItems.count > 1 {
+			Button("全部导入") {
+				let items = _remoteItems
+				_remoteItems = []
+				Task {
+					for item in items {
+						await _importRemote(item)
+					}
+				}
+			}
+		}
+		Button("取消", role: .cancel) { _remoteItems = [] }
+	}
+
+	private var _remoteErrorPresented: Binding<Bool> {
+		Binding(
+			get: { _remoteError != nil },
+			set: { isPresented in
+				if !isPresented { _remoteError = nil }
+			}
+		)
 	}
 }
 
