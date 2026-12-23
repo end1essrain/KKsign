@@ -37,6 +37,7 @@ public struct NBToolbarMenu<Content>: ToolbarContent where Content: View {
 				_content
 			} label: {
 				NBButton(_title, systemImage: _icon, style: _style)
+                    .font(.system(size: 17, weight: _style == .icon ? .bold : .regular))
 			}
 			.alignment(for: _inlined)
 			
