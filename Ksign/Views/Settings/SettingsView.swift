@@ -66,7 +66,7 @@ Section {
                     }
                 }
 
-Section {
+                Section {
                     NavigationLink(destination: ResetView()) {
                         Label(.localized("Reset"), systemImage: "trash")
                     }
