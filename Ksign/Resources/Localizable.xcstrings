@@ -412,6 +412,12 @@
             "state": "translated",
             "value": "%1$lld mục"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 个项目%2$@"
+          }
         }
       }
     },
@@ -471,6 +477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không hiển thị những %lld thư viện hệ thống bắt buộc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有 %lld 个必需的系统动态库未显示"
           }
         }
       }
@@ -1168,6 +1180,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tất cả các tệp của Ksign trừ chứng chỉ được chứa trong thư mục tài liệu, đây là một số liên kết nhanh đến chúng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除证书外，Ksign 的所有文件都存放在文稿目录中，以下是一些快捷入口。"
           }
         }
       }
@@ -11867,6 +11885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server (Khuyên dùng):\nSử dụng máy chủ lưu trữ cục bộ và itms-services:// để cài đặt ứng dụng.\n\nIDevice (nâng cao):\nSử dụng VPN và tệp ghép nối (pairing file). Ghi vào AFC và gọi installd một cách thủ công, đồng thời theo dõi tiến trình cài đặt bằng cách sử dụng một callback\nƯu điểm: Rất đáng tin cậy, không cần chứng chỉ SSL hay máy chủ lưu trữ bên ngoài. Thay vào đó, nó hoạt động tương tự như một chiếc máy tính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器（推荐）：\n使用本地托管的服务器和 itms-services:// 安装应用。\n\nIDevice（高级）：\n使用 VPN 和配对文件，将文件写入 AFC 并手动调用 installd，同时通过回调监控安装进度。\n优点：可靠性很高，无需 SSL 证书或外部托管服务器，工作方式类似于电脑。"
           }
         }
       }
