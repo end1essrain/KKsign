@@ -1535,7 +1535,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用商店"
+            "value": "发现"
           }
         }
       }
@@ -7244,7 +7244,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "资源库"
+            "value": "应用"
           }
         }
       }
@@ -14486,6 +14486,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "你有尚未保存的更改。关闭前是否保存？"
+          }
+        }
+      }
+    },
+    "Get started by importing your first IPA file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击右上角导入按钮，导入你的第一个 IPA 文件即可开始使用。"
+          }
+        }
+      }
+    },
+    "Whoops!, something went wrong when extracting the file. \\nMaybe try switching the extraction library in the settings?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解压文件时出现问题。可以尝试在设置中切换解压库。"
+          }
+        }
+      }
+    },
+    "Only modify (No signing)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅修改（不签名）"
+          }
+        }
+      }
+    },
+    "These options will change apps behaviours": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些选项将改变应用的行为。"
+          }
+        }
+      }
+    },
+    "These options will remove stuff in unsigned IPAs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些选项将从未签名的 IPA 中移除对应内容。"
+          }
+        }
+      }
+    },
+    "This will force the app to use localizations": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制应用使用本地化语言资源。"
+          }
+        }
+      }
+    },
+    "Only use this when you have Ad Hoc certificates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在使用 Ad Hoc 证书时启用此选项。"
+          }
+        }
+      }
+    },
+    "Experiments": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验功能"
+          }
+        }
+      }
+    },
+    "Disable Liquid Glass": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用 Liquid Glass"
+          }
+        }
+      }
+    },
+    "This option try to disable liquid glass on iOS 26 if the app support it (might not work for all apps).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果应用支持，此选项会尝试在 iOS 26 上停用 Liquid Glass（不保证对所有应用有效）。"
           }
         }
       }
