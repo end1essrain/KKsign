@@ -5,10 +5,15 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+concurrency:
+  group: kksign-beta-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build Beta
-    runs-on: macos-26
+    runs-on: macos-15-intel
+    timeout-minutes: 60
 
     steps:
       - name: Checkout Code
@@ -17,8 +22,28 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
+      - name: Select Xcode 26.3 and verify iOS SDK 26.2
+        run: |
+          set -euo pipefail
+          XCODE=/Applications/Xcode_26.3.app
+          if [[ ! -d "$XCODE" ]]; then
+            echo "::error::Xcode 26.3 is not installed on this runner"
+            ls -1 /Applications/Xcode*.app || true
+            exit 1
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
+          SDK_BUILD=$(xcrun --sdk iphoneos --show-sdk-build-version)
+          echo "iOS SDK version: $SDK_VERSION ($SDK_BUILD)"
+          if [[ "$SDK_VERSION" != "26.2" || "$SDK_BUILD" != "23C57" ]]; then
+            echo "::error::Expected iOS SDK 26.2 (23C57), got $SDK_VERSION ($SDK_BUILD)"
+            exit 1
+          fi
+
       - name: Build
         run: |
+          set -euo pipefail
           make
 
       - name: Update Beta Release
@@ -50,28 +75,3 @@ jobs:
             --prerelease \
             --target ${{ github.sha }}
 
-      - name: Notify Discord
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: |
-          COMMIT_MSG=$(git log -1 --pretty=%B)
-          
-          REPO="${{ github.repository }}"
-          TAG="beta"
-          FILENAME="Ksign.ipa"
-          
-          DOWNLOAD_URL="https://github.com/$REPO/releases/download/$TAG/$FILENAME"
-          RELEASE_URL="https://github.com/$REPO/releases/tag/$TAG"
-          
-          echo "Sending link to Discord..."
-          
-          jq -n \
-            --arg commit_msg "$COMMIT_MSG" \
-            --arg download_url "$DOWNLOAD_URL" \
-            --arg release_url "$RELEASE_URL" \
-            '{content: "**New Beta Released!**\n\nChanges: `\($commit_msg)`\n\n[**Download IPA**](\($download_url))\n[View Release](\($release_url))"}' > discord_payload.json
-
-          curl -v \
-            -H "Content-Type: application/json" \
-            -d @discord_payload.json \
-            "$DISCORD_WEBHOOK"
