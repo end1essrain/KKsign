@@ -73,6 +73,7 @@ Section {
                 } footer: {
                     Text("Reset the applications sources, certificates, apps, and general contents.")
                 }
+                _feedback()
             }
         }
     }
