@@ -105,6 +105,20 @@ extension Storage {
 		}
 	}
 
+
+    func addIggosBuiltInSource() {
+        let urlString = "https://sign.iggos.cn/appstore"
+        guard let url = URL(string: urlString) else { return }
+        if let existing = getSources().first(where: { $0.identifier == urlString || $0.sourceURL?.absoluteString == urlString }) {
+            existing.setValue(true, forKey: "isBuiltIn")
+            saveContext()
+            return
+        }
+        addSource(url, name: "sign.iggos.cn", identifier: urlString, isBuiltIn: true) { error in
+            if let error { print("Failed to add built-in source: \\(error.localizedDescription)") }
+        }
+    }
+
 	func deleteSource(for source: AltSource) {
 		context.delete(source)
 		saveContext()

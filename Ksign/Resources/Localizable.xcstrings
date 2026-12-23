@@ -1251,7 +1251,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "所有仓库"
+            "value": "所有软件源"
           }
         }
       }
@@ -1382,7 +1382,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一款出色的应用"
+            "value": "一款优秀的应用"
           }
         }
       }
@@ -3722,7 +3722,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输入网址以开始验证。"
+            "value": "输入软件源地址以开始验证。"
           }
         }
       }
@@ -6859,7 +6859,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "详细信息"
+            "value": "信息"
           }
         }
       }
@@ -10440,7 +10440,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仓库"
+            "value": "软件源"
           }
         }
       }
@@ -12961,7 +12961,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "支持从 KravaSign、MapleSign 和 ESign 导入"
+            "value": "支持导入 KravaSign、MapleSign 和 ESign 的软件源。"
           }
         }
       }
@@ -14636,6 +14636,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入 .dylib、.deb 或 .framework 文件，这些文件也会自动添加到 Tweaks 文件夹。"
+          }
+        }
+      }
+    },
+    "No Repositories": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无软件源"
+          }
+        }
+      }
+    },
+    "Get started by adding your first repository.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击右上角加号添加软件源。"
+          }
+        }
+      }
+    },
+    "What's New": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新内容"
+          }
+        }
+      }
+    },
+    "Developer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发者"
+          }
+        }
+      }
+    },
+    "Category": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分类"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "权限"
+          }
+        }
+      }
+    },
+    "No Entitlements listed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有列出的权限声明。"
+          }
+        }
+      }
+    },
+    "No Privacy Permissions listed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有列出的隐私权限。"
+          }
+        }
+      }
+    },
+    "Screenshots": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图"
+          }
+        }
+      }
+    },
+    "Version History": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本历史"
+          }
+        }
+      }
+    },
+    "All sources copied to clipboard.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将所有软件源复制到剪贴板。"
           }
         }
       }

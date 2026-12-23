@@ -145,7 +145,7 @@ struct SigningOptionsView: View {
         
         NBSection(.localized("Advanced")) {
             _toggle(.localized("Adhoc Signing"),
-                    systemImage: "signature",
+                    systemImage: "pencil.circle",
                     isOn: $options.doAdhocSigning,
                     temporaryValue: temporaryOptions?.doAdhocSigning
             )

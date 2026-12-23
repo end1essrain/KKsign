@@ -5,8 +5,10 @@
 
 import SwiftUI
 import NimbleViews
+import UIKit
 
 struct SettingsView: View {
+    @AppStorage("signingDeviceUDID") private var _deviceUDID: String = ""
     @AppStorage("feather.selectedCert") private var _storedSelectedCert: Int = 0
     @FetchRequest(
         entity: CertificatePair.entity(),
@@ -24,6 +26,34 @@ struct SettingsView: View {
     var body: some View {
         NBNavigationView(.localized("Settings")) {
             Form {
+                NBSection("设备 UDID") {
+                    TextField("输入或粘贴 UDID", text: $_deviceUDID)
+                        .textInputAutocapitalization(.characters)
+                        .autocorrectionDisabled()
+                    HStack(spacing: 12) {
+                        Button {
+                            UIApplication.open(URL(string: "https://p12.iggos.cn/udid.mobileconfig")!)
+                        } label: {
+                            Text("获取 UDID").font(.system(size: 13, weight: .bold))
+                                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        }
+                        .buttonStyle(.plain).foregroundStyle(.white)
+                        .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10))
+                        .frame(width: 112)
+
+                        Button {
+                            _deviceUDID = UIPasteboard.general.string ?? _deviceUDID
+                        } label: {
+                            Text("粘贴").font(.system(size: 13, weight: .bold))
+                                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        }
+                        .buttonStyle(.plain).foregroundStyle(Color.accentColor)
+                        .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+                        .frame(width: 112)
+                    }
+                    .frame(maxWidth: .infinity).padding(.horizontal, 20)
+                }
+
                 Section {
                     NavigationLink(destination: AppearanceView()) {
                         Label(.localized("Appearance"), systemImage: "paintbrush")

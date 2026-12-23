@@ -84,6 +84,8 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         
         _createPipeline()
         _createSourcesDirectory()
+        _addIggosBuiltInSource()
+        _autoFillEmbeddedUDID()
         if !UserDefaults.standard.bool(forKey: "hasInitializedBuiltInSources") {
             _initializeBuiltInSources()
             UserDefaults.standard.set(true, forKey: "hasInitializedBuiltInSources")
@@ -105,6 +107,20 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         Storage.shared.addBuiltInSources()
     }
     
+
+    private func _addIggosBuiltInSource() {
+        Storage.shared.addIggosBuiltInSource()
+    }
+
+    private func _autoFillEmbeddedUDID() {
+        let key = "signingDeviceUDID"
+        guard UserDefaults.standard.string(forKey: key)?.isEmpty != false else { return }
+        let profileURL = Bundle.main.bundleURL.appendingPathComponent("embedded.mobileprovision")
+        guard let devices = CertificateReader(profileURL).decoded?.ProvisionedDevices,
+              devices.count == 1, let udid = devices.first else { return }
+        UserDefaults.standard.set(udid.trimmingCharacters(in: .whitespacesAndNewlines).uppercased(), forKey: key)
+    }
+
     private func _createPipeline() {
         DataLoader.sharedUrlCache.diskCapacity = 0
         

@@ -21,14 +21,18 @@ struct SourcesCellView: View {
 			iconUrl: source.iconURL
 		)
 		.swipeActions {
-			_actions(for: source)
-			_contextActions(for: source)
-		}
-		.contextMenu {
-			_contextActions(for: source)
-			Divider()
-			_actions(for: source)
-		}
+            if !((source.value(forKey: "isBuiltIn") as? Bool) ?? false) {
+                _actions(for: source)
+            }
+            _contextActions(for: source)
+        }
+        .contextMenu {
+            _contextActions(for: source)
+            if !((source.value(forKey: "isBuiltIn") as? Bool) ?? false) {
+                Divider()
+                _actions(for: source)
+            }
+        }
 	}
 }
 

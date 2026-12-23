@@ -14,6 +14,9 @@ struct CertificatesView: View {
 	@AppStorage("feather.selectedCert") private var _storedSelectedCert: Int = 0
 	
 	@State private var _isAddingPresenting = false
+	@State private var _isFetchingRemote = false
+	@State private var _remoteItems: [(name: String, p12: Data, provision: Data, password: String)] = []
+	@State private var _remoteError: String?
 	@State private var _isSelectedInfoPresenting: CertificatePair?
 
 	// MARK: Fetch
@@ -157,4 +160,68 @@ extension CertificatesView {
 	}
 	
 
+}
+
+extension CertificatesView {
+    private func _fetchRemoteCertificates() async {
+        guard !_isFetchingRemote else { return }
+        _isFetchingRemote = true
+        defer { _isFetchingRemote = false }
+        let udid = UserDefaults.standard.string(forKey: "signingDeviceUDID") ?? ""
+        guard !udid.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            _remoteError = "请先在设置中填写设备 UDID。"
+            return
+        }
+        do {
+            let url = URL(string: "https://cert-api-proxy.hongchadaren.workers.dev/")!
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            request.timeoutInterval = 60
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONSerialization.data(withJSONObject: ["udid": udid])
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
+                  let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let payload = json["data"] as? [String: Any],
+                  let accounts = payload["accounts"] as? [[String: Any]],
+                  (json["code"] as? Int ?? (json["code"] as? NSNumber)?.intValue ?? 1) == 1 else {
+                throw NSError(domain: "KKsignRemote", code: 1, userInfo: [NSLocalizedDescriptionKey: "代理响应无效或请求失败。"])
+            }
+            var found: [(name: String, p12: Data, provision: Data, password: String)] = []
+            for (accountIndex, account) in accounts.enumerated() where (account["available"] as? Bool) == true {
+                guard let cert = account["certificate"] as? [String: Any],
+                      let p12String = cert["p12"] as? String, let p12 = Data(base64Encoded: p12String),
+                      let profileString = cert["mobileprovision"] as? String, let profile = Data(base64Encoded: profileString) else { continue }
+                let name = "账号\\(accountIndex + 1)"
+                if let state = cert["state"] as? Bool, !state { continue }
+                if let status = cert["status"] as? String, status != "normal" { continue }
+                found.append((name, p12, profile, (cert["p12_password"] as? String) ?? "1"))
+            }
+            guard !found.isEmpty else {
+                throw NSError(domain: "KKsignRemote", code: 2, userInfo: [NSLocalizedDescriptionKey: "两个账号都没有可用证书。"])
+            }
+            if found.count == 1 { await _importRemote(found[0]) } else { _remoteItems = found }
+        } catch { _remoteError = error.localizedDescription }
+    }
+
+    private func _importRemote(_ item: (name: String, p12: Data, provision: Data, password: String)) async {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let p12URL = directory.appendingPathComponent("remote.p12")
+        let provisionURL = directory.appendingPathComponent("remote.mobileprovision")
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try item.p12.write(to: p12URL)
+            try item.provision.write(to: provisionURL)
+            guard FR.checkPasswordForCertificate(for: p12URL, with: item.password, using: provisionURL) else {
+                throw NSError(domain: "KKsignRemote", code: 3, userInfo: [NSLocalizedDescriptionKey: "远程证书密码验证失败：\\(item.name)"])
+            }
+            let handler = CertificateFileHandler(key: p12URL, provision: provisionURL, password: item.password, nickname: item.name)
+            try await handler.copy()
+            try await handler.addToDatabase()
+            try? FileManager.default.removeItem(at: directory)
+        } catch {
+            _remoteError = error.localizedDescription
+            try? FileManager.default.removeItem(at: directory)
+        }
+    }
 }
