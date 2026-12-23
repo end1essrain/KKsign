@@ -268,7 +268,8 @@ struct FilesView: View {
                 )
             } label: {
                 Label(String(localized: "New File"), systemImage: "doc.badge.plus")
-            }            Button {
+            }
+            Button {
                 UIAlertController.showAlertWithTextBox(
                     title: .localized("New Folder"),
                     message: .localized("Enter a name for the new folder"),
