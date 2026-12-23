@@ -20,10 +20,10 @@ enum TabEnum: String, CaseIterable, Hashable {
 		switch self {
         case .files:        return .localized("Files")
 		case .sources:     	return .localized("Sources")
-		case .library: 		return .localized("Library")
+		case .library: 		return .localized("应用")
 		case .settings: 	return .localized("Settings")
 		case .certificates:	return .localized("Certificates")
-		case .appstore: 	return .localized("App Store")
+		case .appstore: 	return .localized("发现")
         case .downloader:   return .localized("Downloads")
 		}
 	}
@@ -32,11 +32,11 @@ enum TabEnum: String, CaseIterable, Hashable {
 		switch self {
         case .files:        return "folder.fill"
 		case .sources: 		return "globe.desk"
-		case .library: 		return "square.grid.2x2"
-		case .settings: 	return "gearshape.2"
+		case .library: 		return "tray.fill"
+		case .settings: 	return "gearshape.fill"
 		case .certificates: return "person.text.rectangle"
-		case .appstore: 	return "plus.app.fill"
-        case .downloader:    return "square.and.arrow.down.fill"
+		case .appstore: 	return "safari.fill"
+        case .downloader:    return "arrow.down.circle.fill"
 		}
 	}
 	
