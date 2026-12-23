@@ -256,6 +256,20 @@ struct FilesView: View {
             }
             Button {
                 UIAlertController.showAlertWithTextBox(
+                    title: .localized("New File"),
+                    message: .localized("Enter a name for the new file"),
+                    textFieldPlaceholder: .localized("File name"),
+                    textFieldText: "Unnamed.txt",
+                    submit: .localized("Create"),
+                    cancel: .localized("Cancel"),
+                    onSubmit: { name in
+                       viewModel.createNewTextFile(name: name)
+                    }
+                )
+            } label: {
+                Label(String(localized: "New File"), systemImage: "doc.badge.plus")
+            }            Button {
+                UIAlertController.showAlertWithTextBox(
                     title: .localized("New Folder"),
                     message: .localized("Enter a name for the new folder"),
                     textFieldPlaceholder: .localized("Folder name"),
@@ -268,21 +282,7 @@ struct FilesView: View {
             } label: {
                 Label(String(localized: "New Folder"), systemImage: "folder.badge.plus")
             }
-            Button {
-                UIAlertController.showAlertWithTextBox(
-                    title: .localized("New Text File"),
-                    message: .localized("Enter a name for the new text file"),
-                    textFieldPlaceholder: .localized("Text file name"),
-                    textFieldText: "Unnamed.txt",
-                    submit: .localized("Create"),
-                    cancel: .localized("Cancel"),
-                    onSubmit: { name in
-                       viewModel.createNewTextFile(name: name)
-                    }
-                )
-            } label: {
-                Label(String(localized: "New Text File"), systemImage: "doc.badge.plus")
-            }
+
         } label: {
             Image(systemName: "plus")
         }
