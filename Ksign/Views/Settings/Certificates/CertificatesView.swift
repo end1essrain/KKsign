@@ -64,13 +64,15 @@ struct CertificatesView: View {
         }
 		.toolbar {
 			if _bindingSelectedCert == nil {
-				NBToolbarButton(
-					systemImage: "plus",
-					style: .icon,
-					placement: .topBarTrailing
-				) {
-					_isAddingPresenting = true
-				}
+				Menu {
+                    Button("本地导入", systemImage: "key.horizontal") { _isAddingPresenting = true }
+                    Button("远程获取证书", systemImage: "icloud.and.arrow.down") {
+                        Task { await _fetchRemoteCertificates() }
+                    }
+                    .disabled(_isFetchingRemote)
+                } label: {
+                    Image(systemName: "plus").font(.system(size: 18, weight: .bold))
+                }
 			}
 			if certificates.count > 0 {
 			NBToolbarButton(
@@ -91,6 +93,30 @@ struct CertificatesView: View {
 			CertificatesAddView()
 				.presentationDetents([.medium])
 		}
+        .confirmationDialog("选择要导入的证书", isPresented: Binding(get: { !_remoteItems.isEmpty }, set: { if !$0 { _remoteItems = [] } })) {
+            ForEach(_remoteItems.indices, id: \.self) { index in
+                Button(_remoteItems[index].name) {
+                    let item = _remoteItems[index]
+                    _remoteItems = []
+                    Task { await _importRemote(item) }
+                }
+            }
+            if _remoteItems.count > 1 {
+                Button("全部导入") {
+                    let items = _remoteItems
+                    _remoteItems = []
+                    Task { for item in items { await _importRemote(item) } }
+                }
+            }
+            Button("取消", role: .cancel) { _remoteItems = [] }
+        } message: {
+            Text("检测到两个账号均有证书\\n请选择要导入的证书\\n两个账号的证书相互独立")
+        }
+        .alert("远程获取失败", isPresented: Binding(get: { _remoteError != nil }, set: { if !$0 { _remoteError = nil } })) {
+            Button("好", role: .cancel) { _remoteError = nil }
+        } message: {
+            Text(_remoteError ?? "")
+        }
 	}
 }
 
@@ -192,7 +218,7 @@ extension CertificatesView {
                 guard let cert = account["certificate"] as? [String: Any],
                       let p12String = cert["p12"] as? String, let p12 = Data(base64Encoded: p12String),
                       let profileString = cert["mobileprovision"] as? String, let profile = Data(base64Encoded: profileString) else { continue }
-                let name = "账号\\(accountIndex + 1)"
+                let name = "账号\(accountIndex + 1)"
                 if let state = cert["state"] as? Bool, !state { continue }
                 if let status = cert["status"] as? String, status != "normal" { continue }
                 found.append((name, p12, profile, (cert["p12_password"] as? String) ?? "1"))
@@ -213,7 +239,7 @@ extension CertificatesView {
             try item.p12.write(to: p12URL)
             try item.provision.write(to: provisionURL)
             guard FR.checkPasswordForCertificate(for: p12URL, with: item.password, using: provisionURL) else {
-                throw NSError(domain: "KKsignRemote", code: 3, userInfo: [NSLocalizedDescriptionKey: "远程证书密码验证失败：\\(item.name)"])
+                throw NSError(domain: "KKsignRemote", code: 3, userInfo: [NSLocalizedDescriptionKey: "远程证书密码验证失败：\(item.name)"])
             }
             let handler = CertificateFileHandler(key: p12URL, provision: provisionURL, password: item.password, nickname: item.name)
             try await handler.copy()
