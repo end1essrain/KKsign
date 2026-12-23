@@ -115,7 +115,7 @@ extension Storage {
             return
         }
         addSource(url, name: "sign.iggos.cn", identifier: urlString, isBuiltIn: true) { error in
-            if let error { print("Failed to add built-in source: \\(error.localizedDescription)") }
+            if let error { print("Failed to add built-in source: \(error.localizedDescription)") }
         }
     }
 

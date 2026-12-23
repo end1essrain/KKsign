@@ -110,7 +110,7 @@ struct CertificatesView: View {
             }
             Button("取消", role: .cancel) { _remoteItems = [] }
         } message: {
-            Text("检测到两个账号均有证书\\n请选择要导入的证书\\n两个账号的证书相互独立")
+            Text("检测到两个账号均有证书\n请选择要导入的证书\n两个账号的证书相互独立")
         }
         .alert("远程获取失败", isPresented: Binding(get: { _remoteError != nil }, set: { if !$0 { _remoteError = nil } })) {
             Button("好", role: .cancel) { _remoteError = nil }
