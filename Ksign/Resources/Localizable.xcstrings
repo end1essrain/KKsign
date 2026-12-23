@@ -3263,7 +3263,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已下载应用"
+            "value": "未签名"
           }
         }
       }
@@ -4934,7 +4934,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "文件名"
+            "value": "文件名称"
           }
         }
       }
@@ -14586,6 +14586,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "如果应用支持，此选项会尝试在 iOS 26 上停用 Liquid Glass（不保证对所有应用有效）。"
+          }
+        }
+      }
+    },
+    "New File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建文件"
+          }
+        }
+      }
+    },
+    "Enter a name for the new file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入新文件名称"
+          }
+        }
+      }
+    },
+    "Save software source downloads to Downloads folder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将软件源下载内容保存到“下载”文件夹"
+          }
+        }
+      }
+    },
+    "This will save software source downloads to the Downloads folder. Turning this off will help reduce disk usage.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将软件源下载内容保存到“下载”文件夹。关闭此选项可减少磁盘占用。"
+          }
+        }
+      }
+    },
+    "Importing your .dylib, .deb or .framework files \n These will also be automatically added to Tweaks folder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 .dylib、.deb 或 .framework 文件，这些文件也会自动添加到 Tweaks 文件夹。"
           }
         }
       }
