@@ -24,9 +24,7 @@ struct SettingsView: View {
     var body: some View {
         NBNavigationView(.localized("Settings")) {
             Form {
-                _feedback()
-
-                Section {
+Section {
                     NavigationLink(destination: AppIconView()) {
                         Label(.localized("App Icon"), systemImage: "app.badge")
                     }
@@ -44,7 +42,7 @@ struct SettingsView: View {
                             .foregroundColor(.disabled())
                     }
                     NavigationLink(destination: CertificatesView()) {
-                        Label(.localized("Certificates"), systemImage: "signature")
+                        Label(.localized("Certificates"), systemImage: "key.horizontal")
                     }
                 } footer: {
                     Text(.localized("Add and manage certificates used for signing applications."))
@@ -68,9 +66,7 @@ struct SettingsView: View {
                     }
                 }
 
-                _directories()
-
-                Section {
+Section {
                     NavigationLink(destination: ResetView()) {
                         Label(.localized("Reset"), systemImage: "trash")
                     }
@@ -90,17 +86,4 @@ struct SettingsView: View {
         }
     }
 
-    @ViewBuilder
-    private func _directories() -> some View {
-        NBSection(.localized("Misc")) {
-            Button(.localized("Open Documents"), systemImage: "folder") {
-                UIApplication.open(URL.documentsDirectory.toSharedDocumentsURL()!)
-            }
-            Button(.localized("Open Archives"), systemImage: "folder") {
-                UIApplication.open(FileManager.default.archives.toSharedDocumentsURL()!)
-            }
-        } footer: {
-            Text(.localized("All of Ksign files except certificates are contained in the documents directory, here are some quick links to these."))
-        }
-    }
 }
